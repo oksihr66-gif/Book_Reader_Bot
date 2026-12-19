@@ -1,30 +1,29 @@
 import asyncio
-import logging
+import logging.config
+from logger.log_config import CONFIG
 
+logging.config.dictConfig(CONFIG)
+
+import logging
+logger = logging.getLogger(__name__)
+
+from config.config import Config, load_config
 from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
-from config.config import Config, load_config
 from handlers.user import user_router
 from handlers.other import other_router
 from keyboards.set_menu import set_main_menu
 from database.database import init_db
-from services.services_func import prepare_book
-# ...
 
-# Инициализируем логгер
-logger = logging.getLogger(__name__)
+
 
 # Функция конфигурирования и запуска бота
 async def main():
     # ...
     # Загружаем конфиг в переменную config
     config: Config = load_config()
-    # Задаём базовую конфигурацию логирования
-    logging.basicConfig(
-        level=logging.getLevelName(level=config.log.level),
-        format=config.log.format,
-    )
+
     # Выводим в консоль информацию о начале запуска бота
     logger.info("Starting bot")
     # Инициализируем бот и диспетчер
