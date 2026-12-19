@@ -5,7 +5,7 @@ CONFIG = {
 
     'formatters': {
         'stream_formatter': {
-            'format': '{asctime}:{levelname}:{name}:{message}',
+            'format': '{asctime}:{levelname}:{name}:{funcName}:{message}',
             'style': '{',
             'datefmt':'%d.%m.%Y %H:%M:%S'
         },
