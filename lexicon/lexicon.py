@@ -38,7 +38,9 @@ LANGUAGES = { 'ru':{
     "add_bookmark": "Страница добавлена в закладки!",
     "no_book": "Вы еще не загрузили книгу",
     'error': 'Я не могу открыть этот документ, попробуйте загрузить другой.',
-    "wrong_format": "Не верный формат документа, загрузите файл в формате TXT"
+    "wrong_format": "загружен файл неверного формата. Поддерживающие форматы: TXT, EPUB, FB2",
+    "empty" : "Этот файл пуст, попробуйте загрузить другой файл",
+    "404": "Файл не найден. Попробуйте загрузить другой файл"
     },
 
 'ua': {
@@ -76,7 +78,9 @@ LANGUAGES = { 'ru':{
     "add_bookmark": "Сторінку додано до закладок!",
     "no_book": "Ви ще не завантажили книгу",
     "error": "Я не можу відкрити цей документ, спробуйте завантажити інший.",
-    "wrong_format": "Невірний формат документа, завантажте файл у форматі TXT."
+    "wrong_format": "Завантажено файл непідтримуваного формату. Підтримувані формати: TXT, EPUB, FB2.",
+    "empty" : "Цей файл порожній. Спробуйте завантажити інший файл." ,
+    "404": "Файл не знайдено. Спробуйте завантажити інший файл."
 },
 
 'ro': {
@@ -112,7 +116,9 @@ LANGUAGES = { 'ru':{
     "add_bookmark": "Pagina a fost adăugată la semnele de carte!",
     "no_book": "Încă nu ați încărcat o carte",
     "error": "Nu pot deschide acest document, încercați să încărcați altul.",
-    "wrong_format": "Format de document invalid, încărcați un fișier în format TXT."
+    "wrong_format": "Fișierul încărcat are un format neacceptat. Formate acceptate: TXT, EPUB, FB2.",
+    "empty" : "Acest fișier este gol. Vă rugăm să încercați să încărcați un alt fișier. ",
+    "404": "Fișierul nu a fost găsit. Vă rugăm să încercați să încărcați un alt fișier"
 },
 
 'en': {
@@ -148,7 +154,9 @@ LANGUAGES = { 'ru':{
     "add_bookmark": "The page has been added to bookmarks!",
     "no_book": "You haven't uploaded a book yet",
     "error": "I can't open this document, please try uploading another one.",
-    "wrong_format": "Invalid document format, upload a file in TXT format"
+    "wrong_format": "The uploaded file has an unsupported format. Supported formats: TXT, EPUB, FB2.",
+    "empty": "This file is empty. Please try uploading another file.",
+    "404" : "File not found. Please try uploading another file."
 }
 
 }
