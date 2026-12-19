@@ -9,14 +9,12 @@ from keyboards.bookmarks_kb import create_bookmarks_keyboard, create_edit_keyboa
 from keyboards.pagination_kb import create_pagination_keyboard
 from lexicon.lexicon import LEXICON, LEXICON_START, LANGUAGES
 from aiogram import Bot
-from services.services_func import prepare_book
+from services.prepare_book import prepare_book
 
 
 logger = logging.getLogger(__name__)
 
 user_router = Router()
-
-
 
 
 # Этот хэндлер будет срабатывать на команду "/start" -
@@ -32,18 +30,28 @@ async def process_start_command(message: Message, db: dict):
 @user_router.callback_query(F.data.in_({"ru", "ua", "en", "ro"}))
 async def process_ru_callback(callback: CallbackQuery):
     language = callback.data
+    logger.info(f'Выбран язык {language}')
+
     LEXICON.update(LANGUAGES[language])
     text =LEXICON["greetings"]
-    logger.info(f"Dict:{len(LEXICON)}")
+    logger.info("Лексикон загружен")
     await callback.message.edit_text(
         text=text)
+
 
 
 # Этот хэндлер будет срабатывать на команду "/help"
 # и отправлять пользователю сообщение со списком доступных команд в боте
 @user_router.message(Command(commands="help"))
 async def process_help_command(message: Message):
-    await message.answer(LEXICON[message.text])
+    try:
+        await message.answer(LEXICON[message.text])
+        logger.info('')
+    except KeyError:
+        logger.error('Ключ не найден')
+        await message.answer('Упс! Ошибочка вышла!')
+
+
 
 # Этот хэндлер будет срабатывать на загрузку документа
 @user_router.message(F.document)
@@ -51,27 +59,28 @@ async def download_book(message: Message, bot: Bot, db: dict):
 
     document = message.document
     file_name = document.file_name
-    if file_name.endswith(".txt"):
-        file_info = await bot.get_file(document.file_id)
-        file_path = f"books/{file_name}"
-        await bot.download_file(
-            file_info.file_path,
-            destination=f"books/{file_name}"
-        )
-        try:
-            book = prepare_book(file_path)
-            db["users"][message.from_user.id]["book"] = book
-            book = db["users"][message.from_user.id]["book"]
-            db["users"][message.from_user.id]["page"] = 1
-            db["users"][message.from_user.id]["bookmarks"] = set()
 
-            os.remove(file_path)
-            logger.info("The book is uploaded. Total pages: %d", len(book))
-            await message.answer(text=LEXICON["start_read"], reply_markup=create_start_read_book_keyboard())
-        except:
-            await message.answer(text=LEXICON["error"])
-    else:
-        await message.answer(text=LEXICON["wrong_format"])
+    file_info = await bot.get_file(document.file_id)
+    file_path = f"books/{file_name}"
+    logger.info(f'{file_path}')
+    await bot.download_file(
+        file_info.file_path,
+         destination=f"books/{file_name}"
+        )
+
+    book = prepare_book(file_path)
+    logger.info(f'Пользователь: {message.from_user.id}')
+    logger.info(f'Пользователи в БД: {db["users"].keys()}')
+    db["users"][message.from_user.id]["book"] = book
+    book = db["users"][message.from_user.id]["book"]
+    db["users"][message.from_user.id]["page"] = 1
+    db["users"][message.from_user.id]["bookmarks"] = set()
+
+    os.remove(file_path)
+    logger.info("The book is uploaded. Total pages: %d", len(book))
+    await message.answer(text=LEXICON["start_read"], reply_markup=create_start_read_book_keyboard())
+
+
 
 
 @user_router.callback_query(F.data == "start_read_button")
